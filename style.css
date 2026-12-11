@@ -190,10 +190,8 @@ a {
    dipakai supaya logo navy tetap terbaca di atas latar navy. */
 .logo-plate {
   display: inline-block;
-  padding: 6px 8px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  background: transparent;
+  box-shadow: none;
 }
 
 .logo-plate img {
