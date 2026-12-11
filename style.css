@@ -186,8 +186,8 @@ a {
   letter-spacing: -0.02em;
 }
 
-/* Logo sudah rapi (tanpa margin kosong di file gambarnya). Alas putih
-   dipakai supaya logo navy tetap terbaca di atas latar navy. */
+/* Logo sudah versi putih dan file gambarnya transparan, jadi tidak perlu
+   alas putih atau bayangan di belakangnya. */
 .logo-plate {
   display: inline-block;
   background: transparent;
@@ -227,8 +227,7 @@ a {
   }
 
   .logo-plate {
-    padding: 4px 5px;
-    border-radius: 10px;
+    padding: 0;
   }
 
   .logo-plate img {
