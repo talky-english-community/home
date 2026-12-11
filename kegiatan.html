@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#070b22">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=19">
 
   <meta property="og:title" content="Kegiatan — Talky English Course &amp; Community">
   <meta property="og:description" content="Foto dan catatan kegiatan Talky di Pekanbaru: pertemuan komunitas dan sesi kelas bahasa Inggris.">
@@ -28,13 +28,20 @@
         </span>
         <span class="brand-sub">English Course &amp; Community</span>
       </a>
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="index.html">Beranda</a>
-        <a href="#komunitas">Komunitas</a>
-        <a href="#kelas">Kelas</a>
-        <a href="index.html#biaya">Harga</a>
-      </nav>
-      <a class="btn btn-small btn-wa" href="https://wa.me/6285800598765?text=Halo%20Talky%2C%20saya%20mau%20tanya%20soal%20kelas%20dan%20komunitas.">Tanya admin</a>
+      <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="#komunitas">Komunitas</a>
+          <a href="#kelas">Kelas</a>
+          <a href="index.html#biaya">Harga</a>
+        </nav>
+        <a class="btn btn-small btn-wa" href="https://wa.me/6285800598765?text=Halo%20Talky%2C%20saya%20mau%20tanya%20soal%20kelas%20dan%20komunitas.">Tanya admin</a>
+      </div>
     </div>
   </header>
 
@@ -288,6 +295,39 @@
     );
 
     refresh();
+  })();
+
+  /* Menu burger untuk layar sempit. Di layar lebar menu ini selalu terbuka. */
+  (function () {
+    var burger = document.querySelector('.nav-burger');
+    var menu = document.getElementById('nav-menu');
+    if (!burger || !menu) return;
+
+    function setOpen(open) {
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      if (open) {
+        menu.setAttribute('data-open', 'true');
+      } else {
+        menu.removeAttribute('data-open');
+      }
+    }
+
+    burger.addEventListener('click', function () {
+      setOpen(burger.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav')) setOpen(false);
+    });
   })();
 </script>
 </body>
