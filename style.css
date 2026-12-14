@@ -12,9 +12,9 @@
   --ink-faint: #8e97c4;
 
   --navy: #1b2a7a;
-  --amber: #ffc86b;
-  --amber-deep: #e0a43c;
-  --mint: #7ee6c4;
+  --amber: #ff8a5c;        /* aksen utama: coral */
+  --amber-deep: #e06a3c;
+  --mint: #7ee6c4;         /* jalur komunitas, biarkan */
 
   --radius: 18px;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
