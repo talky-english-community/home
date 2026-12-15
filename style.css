@@ -1,23 +1,25 @@
 /* Talky — halaman depan. Tanpa library, tanpa build step.
-   Satu aksen utama (coral) di atas latar navy gelap. */
+   Tema terang: aksen coral di atas latar krem. */
 
 :root {
-  --bg: #070b22;
-  --bg-2: #0b1134;
-  --surface: #111a44;
-  --surface-2: #16204f;
-  --line: #25305e;
-  --ink: #f2f4ff;
-  --ink-dim: #b9c1e6;
-  --ink-faint: #8e97c4;
+  --bg: #fff8f0;
+  --bg-2: #fdf0e1;
+  --surface: #ffffff;
+  --surface-2: #fff4e8;
+  --line: #e8d6c3;
+  --ink: #12233f;
+  --ink-dim: #46566e;
+  --ink-faint: #6b7a8f;
 
-  --navy: #1b2a7a;
-  --amber: #ff8a5c;        /* aksen utama: coral */
-  --amber-deep: #e06a3c;
-  --mint: #7ee6c4;         /* jalur komunitas, biarkan */
+  --navy: #f3ddc9;
+  --amber: #c2410c;        /* coral gelap: teks dan garis di latar krem */
+  --amber-soft: #ff8a5c;   /* coral terang: hanya untuk isi tombol */
+  --amber-deep: #9a3412;
+  --mint: #0e7a5f;         /* teal gelap: teks jalur komunitas */
+  --mint-soft: #7ee6c4;    /* teal terang: hanya untuk isi tombol */
 
   --radius: 18px;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow: 0 18px 40px rgba(64, 42, 20, 0.10);
 }
 
 *,
@@ -74,7 +76,7 @@ a {
   z-index: 30;
   padding: 10px 16px;
   border-radius: 10px;
-  background: var(--amber);
+  background: var(--amber-soft);
   color: #101633;
   font-weight: 700;
   text-decoration: none;
@@ -112,9 +114,9 @@ a {
 }
 
 .btn-primary {
-  background: var(--amber);
+  background: var(--amber-soft);
   color: #14183a;
-  box-shadow: 0 14px 34px rgba(255, 138, 92, 0.22);
+  box-shadow: 0 14px 34px rgba(194, 65, 12, 0.16);
 }
 
 .btn-primary:hover {
@@ -122,9 +124,9 @@ a {
 }
 
 .btn-accent {
-  background: var(--mint);
+  background: var(--mint-soft);
   color: #08251d;
-  box-shadow: 0 14px 34px rgba(126, 230, 196, 0.18);
+  box-shadow: 0 14px 34px rgba(14, 122, 95, 0.18);
 }
 
 .btn-accent:hover {
@@ -132,9 +134,9 @@ a {
 }
 
 .btn-ghost {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(18, 35, 63, 0.25);
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(18, 35, 63, 0.04);
 }
 
 .btn-ghost:hover {
@@ -163,7 +165,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(7, 11, 34, 0.85);
+  background: rgba(255, 248, 240, 0.92);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
 }
@@ -284,7 +286,7 @@ a {
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(18, 35, 63, 0.05);
   cursor: pointer;
 }
 
@@ -329,9 +331,9 @@ a {
     gap: 0;
     margin-left: 0;
     padding: 6px 20px 18px;
-    background: #080c24;
+    background: #fff8f0;
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 20px 34px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 20px 34px rgba(64, 42, 20, 0.14);
   }
 
   .nav-menu[data-open="true"] {
@@ -379,9 +381,9 @@ a {
   inset: -30% -10% auto -10%;
   height: 760px;
   background:
-    radial-gradient(45% 55% at 18% 30%, rgba(255, 138, 92, 0.16), transparent 70%),
-    radial-gradient(40% 50% at 78% 20%, rgba(27, 42, 122, 0.9), transparent 72%),
-    radial-gradient(35% 45% at 50% 80%, rgba(126, 230, 196, 0.12), transparent 70%);
+    radial-gradient(45% 55% at 18% 30%, rgba(255, 138, 92, 0.22), transparent 70%),
+    radial-gradient(40% 50% at 78% 20%, rgba(255, 196, 165, 0.75), transparent 72%),
+    radial-gradient(35% 45% at 50% 80%, rgba(14, 122, 95, 0.08), transparent 70%);
   filter: blur(10px);
   pointer-events: none;
 }
@@ -398,7 +400,7 @@ a {
   padding: 7px 15px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(18, 35, 63, 0.04);
   color: var(--ink-dim);
   font-size: 14px;
   letter-spacing: 0.01em;
@@ -409,7 +411,7 @@ a {
   height: 8px;
   border-radius: 50%;
   background: var(--mint);
-  box-shadow: 0 0 0 4px rgba(126, 230, 196, 0.16);
+  box-shadow: 0 0 0 4px rgba(14, 122, 95, 0.16);
 }
 
 h1 {
@@ -436,7 +438,7 @@ h1 {
   right: 0;
   bottom: 0.06em;
   height: 0.1em;
-  background: rgba(255, 138, 92, 0.35);
+  background: rgba(255, 138, 92, 0.30);
   border-radius: 999px;
 }
 
@@ -650,7 +652,7 @@ h1 {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(18, 35, 63, 0.22);
   padding-bottom: 2px;
 }
 
@@ -734,7 +736,7 @@ h1 {
   padding: 10px 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(18, 35, 63, 0.04);
   color: var(--ink-dim);
   font-size: 15px;
 }
@@ -769,7 +771,7 @@ h1 {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(18, 35, 63, 0.03);
 }
 
 .levels strong {
@@ -966,7 +968,7 @@ h1 {
 
 .section-quote {
   padding-block: 72px;
-  background: linear-gradient(180deg, rgba(27, 42, 122, 0.45), transparent);
+  background: linear-gradient(180deg, rgba(255, 138, 92, 0.12), transparent);
 }
 
 blockquote {
@@ -1053,7 +1055,7 @@ blockquote footer {
 .final {
   padding-block: 96px;
   background:
-    radial-gradient(60% 80% at 50% 0%, rgba(255, 138, 92, 0.14), transparent 70%),
+    radial-gradient(60% 80% at 50% 0%, rgba(255, 138, 92, 0.10), transparent 70%),
     var(--bg-2);
   border-top: 1px solid var(--line);
   text-align: center;
@@ -1276,7 +1278,7 @@ blockquote footer {
   border: 1px solid var(--line);
   border-radius: 24px;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 138, 92, 0.13), transparent 55%),
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 138, 92, 0.10), transparent 55%),
     var(--surface);
 }
 
@@ -1494,7 +1496,7 @@ blockquote footer {
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 24px rgba(64, 42, 20, 0.16);
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
